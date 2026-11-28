@@ -83,22 +83,15 @@ export const needle: CaseStudy = {
     },
   ],
 
-  beforeAfter: {
-    before: {
-      src: '/images/needle/before.webp',
-      alt: 'TODO: describe the earlier version',
-      width: 2400,
-      height: 1500,
-      caption: 'TODO: before.',
+  finalProduct: [
+    {
+      src: '/images/needle/final-01.webp',
+      alt: 'TODO: describe the screen',
+      width: 1920,
+      height: 1080,
+      caption: 'TODO: caption.',
     },
-    after: {
-      src: '/images/needle/after.webp',
-      alt: 'TODO: describe the final version',
-      width: 2400,
-      height: 1500,
-      caption: 'TODO: after.',
-    },
-  },
+  ],
 
   results: {
     stats: [

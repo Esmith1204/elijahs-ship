@@ -1,12 +1,12 @@
 import { motion } from 'motion/react';
 import { useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router';
-import { BeforeAfter } from '@/components/case/BeforeAfter';
 import {
   Bullets,
   CaseSection,
   DecisionBlock,
   DemoVideo,
+  FigureStack,
   InsightCards,
   Label,
   MetaList,
@@ -14,6 +14,7 @@ import {
   StatCards,
   Tldr,
 } from '@/components/case/blocks';
+import { Carousel } from '@/components/case/Carousel';
 import { CaseToc } from '@/components/case/CaseToc';
 import type { TocItem } from '@/components/case/CaseToc';
 import { Figure } from '@/components/case/Figure';
@@ -38,7 +39,7 @@ function buildToc(study: CaseStudyData): TocItem[] {
     { id: 'role', label: 'My role' },
     { id: 'research', label: 'Research' },
     { id: 'decisions', label: 'Key decisions' },
-    ...(study.beforeAfter ? [{ id: 'before-after', label: 'Before → After' }] : []),
+    ...(study.finalProduct?.length ? [{ id: 'final-product', label: 'Final Product' }] : []),
     { id: 'results', label: 'Results' },
     { id: 'reflection', label: 'Reflection' },
   ];
@@ -147,9 +148,13 @@ function CaseStudyView({ project, study }: { project: Project; study: CaseStudyD
             <CaseSection id="problem" title="The problem">
               <Reveal className="flex max-w-prose flex-col gap-4">
                 <Text className="text-lead">{study.problem.statement}</Text>
-                <div className="flex flex-col gap-1">
-                  <Label>Who it’s for</Label>
-                  <Text className="text-ink-muted">{study.problem.audience}</Text>
+                <div className="mt-4 flex flex-col gap-2">
+                  <h3 className="font-display text-lead font-semibold text-ink-muted">
+                    Who it’s for
+                  </h3>
+                  <Text className="font-display text-h3 font-semibold">
+                    {study.problem.audience}
+                  </Text>
                 </div>
                 {study.problem.details?.map((paragraph, index) => (
                   <Text key={index} className="text-ink-muted">
@@ -198,16 +203,20 @@ function CaseStudyView({ project, study }: { project: Project; study: CaseStudyD
               <div className="flex flex-col gap-6">
                 {study.decisions.map((decision, index) => (
                   <Reveal key={index}>
-                    <DecisionBlock decision={decision} index={index} />
+                    <DecisionBlock decision={decision} />
                   </Reveal>
                 ))}
               </div>
             </CaseSection>
 
-            {study.beforeAfter && (
-              <CaseSection id="before-after" title="Before → After">
+            {study.finalProduct && study.finalProduct.length > 0 && (
+              <CaseSection id="final-product" title="Final Product">
                 <Reveal>
-                  <BeforeAfter before={study.beforeAfter.before} after={study.beforeAfter.after} />
+                  {study.finalProduct.length > 1 ? (
+                    <Carousel images={study.finalProduct} label="Final Product screenshots" />
+                  ) : (
+                    <FigureStack images={study.finalProduct} />
+                  )}
                 </Reveal>
               </CaseSection>
             )}

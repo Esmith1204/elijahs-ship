@@ -127,23 +127,15 @@ export const rideshare: CaseStudy = {
     },
   ],
 
-  beforeAfter: {
-    before: {
-      src: '/images/rideshare/before.webp',
-      alt: 'TODO: describe the first draft of the profile screen',
+  finalProduct: [
+    {
+      src: '/images/rideshare/final-01.webp',
+      alt: 'TODO: describe the screen',
       width: 1920,
       height: 1080,
-      caption: 'TODO: before (e.g. the first profile draft, with the photo asked for at sign-up).',
+      caption: 'TODO: caption.',
     },
-    after: {
-      src: '/images/rideshare/after.webp',
-      alt: 'TODO: describe the current profile screen',
-      width: 1920,
-      height: 1080,
-      caption:
-        'TODO: after (e.g. the photo moved to profile editing, details grouped into dropdowns).',
-    },
-  },
+  ],
 
   results: {
     stats: [

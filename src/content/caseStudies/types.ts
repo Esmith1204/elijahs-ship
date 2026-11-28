@@ -33,7 +33,13 @@ export type Decision = {
   choice: string;
   /** Why it won. */
   why: string;
+  /** One screenshot. */
   image?: CaseImage;
+  /**
+   * Several screenshots, stacked. If they all share the same caption it is
+   * shown once, under the last one.
+   */
+  images?: CaseImage[];
 };
 
 export type Stat = {
@@ -105,11 +111,11 @@ export type CaseStudy = {
   /** 2 to 4 key decisions. */
   decisions: Decision[];
 
-  /** Before / after comparison slider. Both images should be the same size. */
-  beforeAfter?: {
-    before: CaseImage;
-    after: CaseImage;
-  };
+  /**
+   * Optional "Final Product" section: screenshots of the finished work, shown
+   * full width in order. If they all share a caption it is shown once.
+   */
+  finalProduct?: CaseImage[];
 
   results: {
     stats: Stat[];

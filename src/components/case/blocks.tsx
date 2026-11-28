@@ -5,7 +5,7 @@ import { Text } from '@/components/case/Text';
 import { Reveal, RevealList, RevealListItem } from '@/components/motion/Reveal';
 import { SelectionBox } from '@/components/ui/SelectionBox';
 import type { CaseStudy } from '@/content/caseStudies';
-import type { Decision, Insight, Stat } from '@/content/caseStudies/types';
+import type { CaseImage, Decision, Insight, Stat } from '@/content/caseStudies/types';
 import type { Project } from '@/content/projects';
 import { cn } from '@/lib/cn';
 import { imageExists } from '@/lib/images';
@@ -111,9 +111,6 @@ export function InsightCards({ insights }: { insights: Insight[] }) {
           key={index}
           className="flex flex-col gap-3 rounded-tile border border-line bg-surface p-6"
         >
-          <span aria-hidden="true" className="font-display text-h3 font-semibold text-highlight">
-            {String(index + 1).padStart(2, '0')}
-          </span>
           <Text as="h3" className="font-display text-lead font-semibold">
             {insight.title}
           </Text>
@@ -124,18 +121,35 @@ export function InsightCards({ insights }: { insights: Insight[] }) {
   );
 }
 
-export function DecisionBlock({ decision, index }: { decision: Decision; index: number }) {
+/**
+ * Screenshots stacked full width. When they all share one caption it is shown
+ * once, under the last image (each still shows it in the full-size view).
+ */
+export function FigureStack({ images }: { images: CaseImage[] }) {
+  const sharedCaption =
+    images.length > 1 && images.every((image) => image.caption === images[0]?.caption)
+      ? images[0]?.caption
+      : undefined;
+
+  return (
+    <div className="flex flex-col gap-4">
+      {images.map((image) => (
+        <Figure key={image.src} image={image} showCaption={!sharedCaption} />
+      ))}
+      {sharedCaption && <Text className="text-small text-ink-muted">{sharedCaption}</Text>}
+    </div>
+  );
+}
+
+export function DecisionBlock({ decision }: { decision: Decision }) {
+  const images = [...(decision.image ? [decision.image] : []), ...(decision.images ?? [])];
+
   return (
     <article className="flex flex-col gap-8 rounded-tile-lg border border-line bg-surface p-6 md:p-8">
       <div className="flex flex-col gap-6">
-        <div className="flex items-baseline gap-3">
-          <span aria-hidden="true" className="font-display text-h3 font-semibold text-highlight">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <Text as="h3" className="font-display text-h3 font-semibold">
-            {decision.title}
-          </Text>
-        </div>
+        <Text as="h3" className="font-display text-h3 font-semibold">
+          {decision.title}
+        </Text>
         <div className="flex flex-col gap-2">
           <Label>Options I considered</Label>
           <Bullets items={decision.options} className="text-ink-muted" />
@@ -149,7 +163,7 @@ export function DecisionBlock({ decision, index }: { decision: Decision; index: 
           <Text className="text-ink-muted">{decision.why}</Text>
         </div>
       </div>
-      {decision.image && <Figure image={decision.image} />}
+      {images.length > 0 && <FigureStack images={images} />}
     </article>
   );
 }

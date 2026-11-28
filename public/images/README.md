@@ -20,7 +20,7 @@ You can also skip step 3 and reference a PNG/JPG directly; it just loads slower.
 | `kain-na/`   | `cover.webp`                                               | Project tile + case study panel           | 1920 x 1080     |
 | `rideshare/` | `cover.webp`                                               | Project tile + case study panel           | 1920 x 1080     |
 | `<project>/` | `01.webp`, `02.webp`, ...                                  | Case study screenshots, in page order     | 2400 wide       |
-| `<project>/` | `before.webp`, `after.webp`                                | Before / After slider (same size each)    | 2400 wide       |
+| `<project>/` | `final-01.webp`, `final-02.webp`, ...                       | Final Product screenshots, in order       | 2400 wide       |
 | `needle/`    | `demo.mp4`, `demo-poster.webp`                             | Demo video and its still frame            | 1600 wide       |
 | `archive/`   | `prequaly.webp`, `rokkage-31.webp`, ...                    | Archive cards (top of image is shown)     | 1600 wide       |
 | `about/`     | `portrait.webp`                                            | About photo                               | 1400 tall       |

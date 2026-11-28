@@ -93,7 +93,7 @@ export const home = {
   },
 
   contact: {
-    headline: 'Let’s build together',
+    headline: 'Connect with me!',
     blurb:
       'Open to product design positions and side projects. The fastest way to reach me is email!',
     copyLabel: 'Copy email',

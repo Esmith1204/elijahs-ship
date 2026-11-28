@@ -58,18 +58,18 @@ Open `projects.ts`, copy this block into the `projects` list and fill it in:
 
 Each featured project has a file in `caseStudies/`: `grouper.ts`, `needle.ts`, `rideshare.ts`, `kainNa.ts`. Every section of the page is a field in that file, in page order:
 
-| Field          | Section on the page                                        |
-| -------------- | ---------------------------------------------------------- |
-| `hero`, `meta` | Big mockup, then Role · Timeline · Team · Platform · Tools |
-| `tldr`         | TL;DR: problem, what I did, result                         |
-| `demo`         | Optional demo video (Needle has one)                       |
-| `problem`      | The problem and who it is for                              |
-| `role`         | What I owned, what teammates owned                         |
-| `research`     | Methods, who I talked to, 2 to 4 insight cards             |
-| `decisions`    | 2 to 4 decisions: options, choice, why, and a screenshot   |
-| `beforeAfter`  | Optional comparison slider (two images, same size)         |
-| `results`      | Big-number stat cards                                      |
-| `reflection`   | What I learned, what I'd do next                           |
+| Field          | Section on the page                                                             |
+| -------------- | ------------------------------------------------------------------------------- |
+| `hero`, `meta` | Big mockup, then Role · Timeline · Team · Platform · Tools                      |
+| `tldr`         | TL;DR: problem, what I did, result                                              |
+| `demo`         | Optional demo video (Needle has one)                                            |
+| `problem`      | The problem and who it is for                                                   |
+| `role`         | What I owned, what teammates owned                                              |
+| `research`     | Methods, who I talked to, 2 to 4 insight cards                                  |
+| `decisions`    | 2 to 4 decisions: options, choice, why, and `image` (one) or `images` (several) |
+| `finalProduct` | Optional "Final Product" screenshots, shown full width in order                 |
+| `results`      | Big-number stat cards                                                           |
+| `reflection`   | What I learned, what I'd do next                                                |
 
 The title, summary, tags and live link come from `projects.ts`, so you only write them once.
 
