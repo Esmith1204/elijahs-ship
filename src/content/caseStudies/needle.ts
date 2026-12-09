@@ -3,8 +3,7 @@ import type { CaseStudy } from './types';
 /**
  * Needle. Filled in from the INF 151 team Drive folder (deliverables for
  * weeks 1 to 10, the three playtest rounds and the stakeholder analysis),
- * Nov 2026. Copy is a draft. Everything marked TODO is a gap the docs don't
- * cover, mostly screenshots.
+ * Nov 2026. Copy is a draft.
  *
  * Needle needs a login, so this page has to carry every visual itself:
  * screenshots and the demo video matter more here than anywhere else.
@@ -39,8 +38,7 @@ export const needle: CaseStudy = {
   demo: {
     src: '/images/needle/demo.mp4',
     poster: '/images/needle/demo-poster.webp',
-    caption:
-      'The 15-second promo: rating by comparison, building a taste profile and sharing to the feed.',
+    caption: 'The features video.',
   },
 
   problem: {
@@ -110,10 +108,10 @@ export const needle: CaseStudy = {
       why: 'Decimals make ratings more precise than five stars, but only if people know they can use them. After the first playtest I replaced the tiny arrows with a slider and blocked anything outside 0.0–10.0. Later testers singled the slider out for praise.',
       image: {
         src: '/images/needle/01.webp',
-        alt: 'TODO: describe the screen',
-        width: 2400,
-        height: 1500,
-        caption: 'TODO: screenshot of the rate page with the slider.',
+        alt: 'Rate page for The Bends by Radiohead with Score it selected: a score box out of 10 beside a slider, an optional review field and a Post rating button',
+        width: 1142,
+        height: 810,
+        caption: 'Score it: drag the slider or type a score from 0.0 to 10.0.',
       },
     },
     {
@@ -128,10 +126,10 @@ export const needle: CaseStudy = {
       why: 'Comparison keeps a list consistent as it grows, which is what Musicboard reviewers felt was missing. It unlocks at 10 ratings so there is enough to compare against, and it never changes past ratings. When a tester didn’t understand it, we added helper text and a tooltip.',
       image: {
         src: '/images/needle/02.webp',
-        alt: 'TODO: describe the screen',
-        width: 2400,
-        height: 1500,
-        caption: 'TODO: screenshot of Compare mode (“Which did you like more?”).',
+        alt: 'Compare mode asking “Which did you like more?” between The Bends by Radiohead, new, and Discovery by Daft Punk, rated before, with Too close to call and Start over below',
+        width: 1142,
+        height: 956,
+        caption: 'Compare: a few “which did you like more?” questions, and Needle picks the score.',
       },
     },
     {
@@ -145,10 +143,10 @@ export const needle: CaseStudy = {
       why: 'Testers said the tabs overlapped, space was wasted and too few posts fit on screen. “Friends” was also misleading, because following someone isn’t mutual.',
       image: {
         src: '/images/needle/03.webp',
-        alt: 'TODO: describe the screen',
-        width: 2400,
-        height: 1500,
-        caption: 'TODO: screenshot of the home timeline with the left menu and Discover column.',
+        alt: 'Needle home: a left menu with Home, Profile and Rate an album, the Everyone timeline of album review cards in the middle, and People to follow and Suggested for you on the right',
+        width: 2194,
+        height: 1324,
+        caption: 'The new layout: menu on the left, timeline in the middle, Discover on the right.',
       },
     },
     {
@@ -159,10 +157,10 @@ export const needle: CaseStudy = {
       why: 'Final-round testers said the feed looked like Twitter and some couldn’t find the rate button. The welcome card puts that button inside the first thing a new user sees.',
       image: {
         src: '/images/needle/04.webp',
-        alt: 'TODO: describe the screen',
-        width: 2400,
-        height: 1500,
-        caption: 'TODO: screenshot of the card feed with the welcome card.',
+        alt: 'A welcome card at the top of the timeline with two steps, Rate your first album and Follow a few people, each with its own button, above the first review card',
+        width: 2194,
+        height: 1328,
+        caption: 'The welcome card walks new users through their first rating and first follows.',
       },
     },
   ],
@@ -170,38 +168,38 @@ export const needle: CaseStudy = {
   finalProduct: [
     {
       src: '/images/needle/final-01.webp',
-      alt: 'TODO: describe the screen',
-      width: 1920,
-      height: 1080,
-      caption: 'TODO: the home timeline.',
+      alt: 'Needle sign-in page: the headline “Rate what you’re hearing.” over a purple-to-blue panel with a record and tonearm drawn in white lines, beside a sign-in form with Continue with Google and email',
+      width: 2400,
+      height: 1107,
+      caption: 'Sign in: one line on what Needle does, then Google or email.',
     },
     {
       src: '/images/needle/final-02.webp',
-      alt: 'TODO: describe the screen',
-      width: 1920,
-      height: 1080,
-      caption: 'TODO: the rate page.',
+      alt: 'The Everyone timeline: review cards that lead with the album art and a large score, with Preview, comment, repost, like and Share, beside People to follow and Suggested for you',
+      width: 2194,
+      height: 1328,
+      caption: 'The timeline: every card leads with the album art and the score.',
     },
     {
       src: '/images/needle/final-03.webp',
-      alt: 'TODO: describe the screen',
-      width: 1920,
-      height: 1080,
-      caption: 'TODO: a profile (highest rated, lists, all ratings).',
+      alt: 'A profile with a banner, avatar, bio and counts for ratings, followers and following, a ratings histogram averaging 8.9, four highest-rated albums and a list called Favorite Albums OAT',
+      width: 2194,
+      height: 1328,
+      caption: 'A profile: the spread of your ratings, your highest rated and your lists.',
     },
     {
       src: '/images/needle/final-04.webp',
-      alt: 'TODO: describe the screen',
-      width: 1920,
-      height: 1080,
-      caption: 'TODO: a post page with comments and the album preview.',
+      alt: 'All ratings on a profile: 19 album covers in a grid, each with its score and title',
+      width: 2194,
+      height: 1304,
+      caption: 'All ratings: every album you’ve rated, as a grid of covers.',
     },
     {
       src: '/images/needle/final-05.webp',
-      alt: 'TODO: describe the screen',
-      width: 1920,
-      height: 1080,
-      caption: 'TODO: Discover (suggested albums and people to follow).',
+      alt: 'Rate an album page for The Dark Side of the Moon by Pink Floyd in Compare mode, asking which they liked more against Discovery by Daft Punk, with an optional review below',
+      width: 2194,
+      height: 1328,
+      caption: 'Rating by comparison, with room for a review.',
     },
   ],
 
@@ -213,7 +211,6 @@ export const needle: CaseStudy = {
     ],
     notes: [
       'Needle is live, with accounts, Google sign-in, two-factor authentication, follows, likes, comments, reposts, lists, album previews from Deezer and Apple Music, and album suggestions based on what you rate highly.',
-      'TODO: real usage numbers (accounts, ratings posted) if you want them here.',
     ],
   },
 
