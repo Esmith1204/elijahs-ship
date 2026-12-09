@@ -1,4 +1,5 @@
 import { Section } from '@/components/home/Section';
+import { ArrowUpRight } from '@/components/ui/Icons';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { ArchiveGrid } from '@/components/work/ArchiveGrid';
 import { home } from '@/content/home';
@@ -29,7 +30,7 @@ function ArchiveCard({ project }: { project: Project }) {
               rel="noreferrer"
               className="outline-none after:absolute after:inset-0 after:rounded-tile-sm focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
             >
-              {project.title} <span aria-hidden="true">↗</span>
+              {project.title} <ArrowUpRight className="ml-0.5 align-[-0.1em] text-ink-muted" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (

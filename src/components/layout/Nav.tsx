@@ -62,7 +62,7 @@ function NavItem({ item, current, onNavigate, className }: NavItemProps) {
 }
 
 /**
- * Floating pill nav. Smart: it slides away while you scroll down and comes
+ * Flat pill nav. Smart: it slides away while you scroll down and comes
  * back as soon as you scroll up. It turns more opaque once the page scrolls,
  * and stays put while the mobile menu is open or a link has keyboard focus.
  */
@@ -76,11 +76,10 @@ export function Nav() {
   const isCurrent = (to: string) =>
     to.startsWith('#') ? pathname === '/' && activeSection === to.slice(1) : pathname === to;
 
+  // Flat, never frosted: translucent at the top of the page, opaque once it scrolls.
   const shell = cn(
     'border transition-[background-color,border-color,box-shadow] duration-300',
-    scrolled || open
-      ? 'border-line-strong bg-surface/90 shadow-tile backdrop-blur-md'
-      : 'border-line bg-surface/40 backdrop-blur-sm',
+    scrolled || open ? 'border-line-strong bg-surface shadow-tile' : 'border-line bg-surface/40',
   );
 
   return (

@@ -3,7 +3,7 @@
 export const notFoundPage = {
   code: '404',
   heading: 'Lost at sea',
-  body: 'This page drifted off course, or it never existed. Let’s get you back to shore.',
-  primaryCta: 'Back to shore',
+  body: 'There’s nothing at this address. It may have moved, or it never existed.',
+  primaryCta: 'Go to the homepage',
   secondaryCta: 'See my projects',
 };

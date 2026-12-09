@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MaskedHeading, Reveal } from '@/components/motion/Reveal';
+import { MaskedHeading } from '@/components/motion/Reveal';
 import { cn } from '@/lib/cn';
 
 type SectionProps = {
@@ -13,7 +13,7 @@ type SectionProps = {
   className?: string;
 };
 
-/** Standard homepage section: masked heading, optional intro, content. */
+/** Standard homepage section: masked heading, optional intro, content. Only the heading animates. */
 export function Section({ id, heading, intro, action, children, className }: SectionProps) {
   const headingId = `${id}-heading`;
 
@@ -28,11 +28,7 @@ export function Section({ id, heading, intro, action, children, className }: Sec
           <MaskedHeading id={headingId} className="text-h1 font-semibold">
             {heading}
           </MaskedHeading>
-          {intro && (
-            <Reveal>
-              <p className="max-w-prose text-lead text-ink-muted">{intro}</p>
-            </Reveal>
-          )}
+          {intro && <p className="max-w-prose text-lead text-ink-muted">{intro}</p>}
         </div>
         {action}
       </div>

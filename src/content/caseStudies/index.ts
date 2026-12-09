@@ -27,4 +27,4 @@ export function getNextProject(slug: string) {
   return withStudies[(index + 1) % withStudies.length];
 }
 
-export type { CaseImage, CaseStudy } from './types';
+export type { CaseImage, CaseSectionId, CaseStudy } from './types';

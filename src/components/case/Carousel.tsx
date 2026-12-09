@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Figure } from '@/components/case/Figure';
+import { ArrowRight } from '@/components/ui/Icons';
 import { Text } from '@/components/case/Text';
 import type { CaseImage } from '@/content/caseStudies';
 import { cn } from '@/lib/cn';
@@ -129,7 +130,7 @@ export function Carousel({ images, label }: CarouselProps) {
             aria-label="Previous screenshot"
             className={arrowClass}
           >
-            <span aria-hidden="true">←</span>
+            <ArrowRight className="size-5 rotate-180" />
           </button>
           <button
             type="button"
@@ -138,7 +139,7 @@ export function Carousel({ images, label }: CarouselProps) {
             aria-label="Next screenshot"
             className={arrowClass}
           >
-            <span aria-hidden="true">→</span>
+            <ArrowRight className="size-5" />
           </button>
         </div>
       </div>

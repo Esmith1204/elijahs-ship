@@ -35,7 +35,7 @@ const sizes: Record<Size, string> = {
   lg: 'h-14 px-7 text-body',
 };
 
-const hover = { y: -2 };
+/** One cue only: a small press. No hover lift. */
 const tap = { scale: 0.97 };
 const spring = { duration: DURATION.fast, ease: EASE_OUT };
 
@@ -50,7 +50,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = cn(base, variants[variant], sizes[size], className);
-  const motionProps = { whileHover: hover, whileTap: tap, transition: spring };
+  const motionProps = { whileTap: tap, transition: spring };
 
   if (rest.to !== undefined) {
     return (

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useScroll } from 'motion/react';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { RefObject } from 'react';
+import { Chevron } from '@/components/ui/Icons';
 import { cn } from '@/lib/cn';
 import { useActiveSection } from '@/lib/hooks';
 import { DURATION, EASE_OUT } from '@/lib/motion';
@@ -20,8 +21,8 @@ type CaseTocProps = {
  * Table of contents.
  *
  * Desktop (`rail`): one segment per section, filled up to the section being
- * read. Each segment is a link (hover shows its name). Below it: "04 / 09" and
- * the current section, plus an "All sections" button that opens the full
+ * read. Each segment is a link (hover shows its name). Below it: the current
+ * section's name, plus an "All sections" button that opens the full
  * list above the progress, so the sidebar never has to grow to fit it.
  *
  * Mobile (`bar`): a sticky bar under the nav showing the current section and a
@@ -85,7 +86,6 @@ function Rail({ items, currentIndex }: { items: readonly TocItem[]; currentIndex
   const navRef = useRef<HTMLElement>(null);
   const listId = useId();
   const current = items[currentIndex];
-  const pad = (n: number) => String(n).padStart(2, '0');
 
   // Close the list on Escape or a click anywhere else.
   useEffect(() => {
@@ -133,12 +133,7 @@ function Rail({ items, currentIndex }: { items: readonly TocItem[]; currentIndex
       </ol>
 
       <div className="flex items-baseline justify-between gap-3 text-small">
-        <p className="min-w-0 truncate">
-          <span className="mr-2 text-ink-muted tabular-nums">
-            {pad(currentIndex + 1)} / {pad(items.length)}
-          </span>
-          <span className="font-semibold">{current?.label}</span>
-        </p>
+        <p className="min-w-0 truncate font-semibold">{current?.label}</p>
         <button
           type="button"
           aria-expanded={open}
@@ -147,12 +142,7 @@ function Rail({ items, currentIndex }: { items: readonly TocItem[]; currentIndex
           className="inline-flex shrink-0 items-center gap-1 text-ink-muted transition-colors hover:text-ink"
         >
           All sections
-          <span
-            aria-hidden="true"
-            className={cn('transition-transform duration-300', open && 'rotate-180')}
-          >
-            ▴
-          </span>
+          <Chevron className={cn('transition-transform duration-300', !open && 'rotate-180')} />
         </button>
       </div>
 
@@ -164,7 +154,7 @@ function Rail({ items, currentIndex }: { items: readonly TocItem[]; currentIndex
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-            className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-tile-sm border border-line-strong bg-surface/95 px-4 py-3 shadow-lift backdrop-blur-md"
+            className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-tile-sm border border-line-strong bg-surface px-4 py-3 shadow-lift"
           >
             <SectionLinks
               items={items}
@@ -198,19 +188,14 @@ function Bar({
     <details
       open={menuOpen}
       onToggle={(event) => setMenuOpen(event.currentTarget.open)}
-      className="group/toc sticky top-20 z-20 rounded-tile-sm border border-line-strong bg-surface/90 shadow-tile backdrop-blur-md transition-[top] duration-500 ease-out-expo lg:hidden [html[data-nav-hidden]_&]:top-4"
+      className="group/toc sticky top-20 z-20 rounded-tile-sm border border-line-strong bg-surface shadow-tile transition-[top] duration-500 ease-out-expo lg:hidden [html[data-nav-hidden]_&]:top-4"
     >
       <summary className="flex h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-small font-medium [&::-webkit-details-marker]:hidden">
         <span>
           <span className="sr-only">On this page: </span>
           {current?.label}
         </span>
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 group-open/toc:rotate-180"
-        >
-          ▾
-        </span>
+        <Chevron className="transition-transform duration-300 group-open/toc:rotate-180" />
       </summary>
       <div className="px-4 pb-3">
         <SectionLinks items={items} currentId={current?.id} onNavigate={() => setMenuOpen(false)} />

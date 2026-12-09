@@ -7,6 +7,15 @@ import type { CaseStudy } from './types';
 export const grouper: CaseStudy = {
   slug: 'grouper',
 
+  /** DRAFT headings, written from this case study. Rewrite or remove freely. */
+  headings: {
+    problem: 'The plan lives in the group chat',
+    research: 'Why would a group use this?',
+    decisions: 'Two small tools became one planner',
+    'final-product': 'Grouper today',
+    results: 'Since LA Hacks',
+  },
+
   hero: {
     src: '/images/grouper/cover.webp',
     alt: 'Grouper’s trip dashboard on a phone beside the Grouper fish logo',

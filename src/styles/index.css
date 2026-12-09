@@ -36,7 +36,8 @@
   --abyss: color-mix(in srgb, var(--water-deep) 62%, var(--ink-base));
   --sea-teal: color-mix(in srgb, var(--figma-blue) 55%, #2fd3c4);
   --pool-1: color-mix(in srgb, var(--figma-blue) 60%, transparent);
-  --pool-2: color-mix(in srgb, var(--purple) 70%, transparent);
+  /* A deeper blue, not purple: purple-to-blue reads as the stock AI gradient. */
+  --pool-2: color-mix(in srgb, var(--blue) 80%, transparent);
   --pool-3: color-mix(in srgb, var(--sea-teal) 55%, transparent);
   --ray: color-mix(in srgb, var(--on-accent) 5%, transparent);
   --speck: color-mix(in srgb, var(--on-accent) 45%, transparent);
@@ -273,12 +274,6 @@
   background-image: var(--gradient);
 }
 
-@utility text-brand-gradient {
-  background-image: var(--gradient);
-  background-clip: text;
-  color: transparent;
-}
-
 /*
  * Line-work patterns. Each is drawn from currentColor at a low mix, so the
  * same utility works on a light tile (ink lines) and on the gradient (white lines).
@@ -291,13 +286,6 @@
     linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
   background-size: var(--grid-cell) var(--grid-cell);
-}
-
-/* Halftone dots (ref-02) */
-@utility bg-dots {
-  --pattern-line: color-mix(in srgb, currentColor 22%, transparent);
-  background-image: radial-gradient(circle, var(--pattern-line) 1px, transparent 1.5px);
-  background-size: 10px 10px;
 }
 
 /* Ruler ticks (ref-02 control panel) */

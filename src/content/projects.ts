@@ -74,10 +74,10 @@ export const projects: Project[] = [
     title: 'Needle',
     summary:
       'Rate, rank and share albums: log them on a 10-point scale and see what friends are spinning.',
-    // DRAFT: no outcome on the resume or old site. Replace with a real result when there is one.
-    outcome: 'Designed and built end to end, and live today.',
+    // DRAFT: from the INF 151 Drive docs (23 playtest sessions over three rounds).
+    outcome: 'Live today, shaped by 23 playtest sessions over 10 weeks.',
     role: 'Designer & Developer',
-    team: 'Passion project',
+    team: 'INF 151 team of 4',
     categories: ['product', 'development'],
     tags: ['Product Design', 'Development', 'Web App'],
     cover: {
@@ -117,13 +117,15 @@ export const projects: Project[] = [
   {
     slug: 'kain-na',
     title: 'Kain Na!',
-    summary: 'A cooking app made to keep family recipes alive.',
-    // TODO(Elijah): the pitch deck is a Canva link I can't read. Add a one-line
-    // outcome here; until then the tile shows the summary instead.
-    outcome: '',
-    role: 'TODO: role',
+    summary: 'A recipe-sharing site made to keep Filipino family recipes and their stories alive.',
+    // DRAFT: from the FIP Team 1 Drive docs (the Canva deck itself can't be read).
+    outcome: 'A 10-screen hi-fi prototype, built by our developers and presented at FUSIONCon 2026.',
+    role: 'Design Sublead',
+    team: '6 designers + 8 developers',
+    timeline: 'Nov 2025 → May 2026',
+    context: 'FUSION ICS Project 2026, UC Irvine',
     categories: ['product'],
-    tags: ['Product Design', 'Mobile App'],
+    tags: ['Product Design', 'Web App'],
     cover: {
       src: '/images/kain-na/cover.webp',
       alt: 'Kain na! logo: a pig wearing a chef’s hat',

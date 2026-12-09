@@ -49,9 +49,31 @@ export type Stat = {
   label: string;
 };
 
+/** The sections of a case study, in page order. */
+export type CaseSectionId =
+  | 'overview'
+  | 'demo'
+  | 'problem'
+  | 'role'
+  | 'research'
+  | 'decisions'
+  | 'final-product'
+  | 'results'
+  | 'reflection';
+
 export type CaseStudy = {
   /** Must match the project's slug in ../projects.ts. */
   slug: string;
+
+  /**
+   * Optional: your own heading for any section, so each case study reads like
+   * its own story instead of the same form. Sections you leave out use the
+   * default ("The problem", "My role", ...). The table of contents always
+   * keeps the short default names.
+   *
+   * e.g. headings: { problem: 'Trips live in the group chat' }
+   */
+  headings?: Partial<Record<CaseSectionId, string>>;
 
   /** Full-width mockup at the top. */
   hero: CaseImage;
@@ -65,7 +87,7 @@ export type CaseStudy = {
     tools: string[];
   };
 
-  /** Three lines: the problem, what I did, the result. */
+  /** The overview: the problem, what I did, the result. Shown as three short paragraphs. */
   tldr: {
     problem: string;
     did: string;

@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Figure } from '@/components/case/Figure';
 import { Text } from '@/components/case/Text';
-import { Reveal, RevealList, RevealListItem } from '@/components/motion/Reveal';
-import { SelectionBox } from '@/components/ui/SelectionBox';
+import { ArrowRight, Play } from '@/components/ui/Icons';
 import type { CaseStudy } from '@/content/caseStudies';
 import type { CaseImage, Decision, Insight, Stat } from '@/content/caseStudies/types';
 import type { Project } from '@/content/projects';
@@ -11,7 +10,13 @@ import { cn } from '@/lib/cn';
 import { imageExists } from '@/lib/images';
 import { isTodo } from '@/lib/todo';
 
-/** One numbered section of the case study. */
+/**
+ * Case study building blocks. Deliberately plain: no cards, no fade-ins.
+ * Hierarchy comes from type size and rules, so the screenshots stay the
+ * loudest thing on the page.
+ */
+
+/** One section of the case study, separated from the last by a rule. */
 export function CaseSection({
   id,
   title,
@@ -27,17 +32,15 @@ export function CaseSection({
       aria-labelledby={`${id}-heading`}
       className="flex scroll-mt-28 flex-col gap-8 border-t border-line py-16 first:border-t-0 first:pt-0"
     >
-      <Reveal>
-        <h2 id={`${id}-heading`} className="text-h2 font-semibold">
-          {title}
-        </h2>
-      </Reveal>
+      <h2 id={`${id}-heading`} className="text-h2 font-semibold">
+        {title}
+      </h2>
       {children}
     </section>
   );
 }
 
-/** A small bold label inside a section ("Options considered", "Why"). */
+/** A small heading inside a section. */
 export function Label({ children }: { children: ReactNode }) {
   return <h3 className="font-display text-body font-semibold">{children}</h3>;
 }
@@ -48,12 +51,17 @@ export function Bullets({ items, className }: { items: string[]; className?: str
     <ul className={cn('flex flex-col gap-2', className)}>
       {items.map((item, index) => (
         <li key={index} className="flex gap-3">
-          <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-ink-muted" />
+          <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-current opacity-50" />
           <Text as="span">{item}</Text>
         </li>
       ))}
     </ul>
   );
+}
+
+/** Two lists side by side (stacked in the narrow column): mine / the team's, learned / next. */
+export function Columns({ children }: { children: ReactNode }) {
+  return <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{children}</div>;
 }
 
 /** Role · Timeline · Team · Platform · Tools, in a row at the top of the case study. */
@@ -80,44 +88,56 @@ export function MetaList({ meta }: { meta: CaseStudy['meta'] }) {
   );
 }
 
-/** TL;DR: problem, what I did, result, as labelled rows in one card. */
-export function Tldr({ tldr }: { tldr: CaseStudy['tldr'] }) {
-  const rows = [
-    ['Problem', tldr.problem],
-    ['What I did', tldr.did],
-    ['Result', tldr.result],
-  ] as const;
-
+/**
+ * The overview, read as three short paragraphs instead of a labelled form:
+ * the problem, what I did, then the result, set largest.
+ */
+export function Overview({ tldr }: { tldr: CaseStudy['tldr'] }) {
   return (
-    <RevealList className="flex flex-col divide-y divide-line rounded-tile bg-surface px-6">
-      {rows.map(([label, value]) => (
-        <RevealListItem
-          key={label}
-          className="grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6"
-        >
-          <Label>{label}</Label>
-          <Text className="text-ink-muted">{value}</Text>
-        </RevealListItem>
-      ))}
-    </RevealList>
+    <div className="flex max-w-prose flex-col gap-5">
+      <Text className="text-lead">{tldr.problem}</Text>
+      <Text className="text-ink-muted">{tldr.did}</Text>
+      <Text className="pt-2 font-display text-h3 font-semibold">{tldr.result}</Text>
+    </div>
   );
 }
 
-export function InsightCards({ insights }: { insights: Insight[] }) {
+/** The problem: the statement, who it's for, then any supporting detail. */
+export function ProblemBlock({ problem }: { problem: CaseStudy['problem'] }) {
   return (
-    <RevealList className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+    <>
+      <div className="flex max-w-prose flex-col gap-5">
+        <Text className="text-lead">{problem.statement}</Text>
+        <p>
+          <span className="font-semibold">Who it’s for: </span>
+          <Text as="span">{problem.audience}</Text>
+        </p>
+        {problem.details?.map((paragraph, index) => (
+          <Text key={index} className="text-ink-muted">
+            {paragraph}
+          </Text>
+        ))}
+      </div>
+      {problem.images?.map((image) => (
+        <Figure key={image.src} image={image} />
+      ))}
+    </>
+  );
+}
+
+/** Insights as a list split by rules, not a grid of cards. */
+export function InsightList({ insights }: { insights: Insight[] }) {
+  return (
+    <ul className="grid gap-x-10 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
       {insights.map((insight, index) => (
-        <RevealListItem
-          key={index}
-          className="flex flex-col gap-3 rounded-tile border border-line bg-surface p-6"
-        >
+        <li key={index} className="flex flex-col gap-2 border-t border-line py-5">
           <Text as="h3" className="font-display text-lead font-semibold">
             {insight.title}
           </Text>
           <Text className="text-ink-muted">{insight.body}</Text>
-        </RevealListItem>
+        </li>
       ))}
-    </RevealList>
+    </ul>
   );
 }
 
@@ -141,52 +161,66 @@ export function FigureStack({ images }: { images: CaseImage[] }) {
   );
 }
 
+/**
+ * One decision, told in order: what was on the table, what I chose (set
+ * larger), and why. Then the screens that show it. No card around it.
+ */
 export function DecisionBlock({ decision }: { decision: Decision }) {
   const images = [...(decision.image ? [decision.image] : []), ...(decision.images ?? [])];
 
   return (
-    <article className="flex flex-col gap-8 rounded-tile-lg border border-line bg-surface p-6 md:p-8">
-      <div className="flex flex-col gap-6">
+    <article className="flex flex-col gap-6">
+      <div className="flex max-w-prose flex-col gap-5">
         <Text as="h3" className="font-display text-h3 font-semibold">
           {decision.title}
         </Text>
-        <div className="flex flex-col gap-2">
-          <Label>Options I considered</Label>
-          <Bullets items={decision.options} className="text-ink-muted" />
+        <div className="flex flex-col gap-2 text-small text-ink-muted">
+          <p>On the table:</p>
+          <Bullets items={decision.options} />
         </div>
-        <div className="flex flex-col gap-2">
-          <Label>What I chose</Label>
-          <Text>{decision.choice}</Text>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label>Why</Label>
-          <Text className="text-ink-muted">{decision.why}</Text>
-        </div>
+        <Text className="text-lead">{decision.choice}</Text>
+        <Text className="text-ink-muted">{decision.why}</Text>
       </div>
       {images.length > 0 && <FigureStack images={images} />}
     </article>
   );
 }
 
-/** Big numbers. Never put these inside images. */
-export function StatCards({ stats }: { stats: Stat[] }) {
+/** The decisions, split by rules. */
+export function DecisionList({ decisions }: { decisions: Decision[] }) {
   return (
-    <RevealList className="grid gap-4 sm:grid-cols-2">
+    <div className="flex flex-col divide-y divide-line">
+      {decisions.map((decision, index) => (
+        <div key={index} className="py-10 first:pt-0 last:pb-0">
+          <DecisionBlock decision={decision} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Big numbers set in type, split by rules. Never put these inside images. */
+export function StatList({ stats }: { stats: Stat[] }) {
+  return (
+    <dl className="grid gap-x-10 sm:grid-cols-2">
       {stats.map((stat, index) => (
-        <RevealListItem
+        <div
           key={index}
           className={cn(
-            'flex flex-col gap-2 rounded-tile bg-surface p-6',
+            'flex flex-col-reverse gap-2 border-t border-line py-5',
             isTodo(stat.value) && 'outline-1 -outline-offset-1 outline-highlight/60 outline-dashed',
           )}
         >
-          <p className="font-display text-h1 leading-none font-semibold break-words">
+          {/* The label is first in the markup (dt before dd); column-reverse puts the number on top. */}
+          <dt className="text-small text-ink-muted">
+            <Text as="span">{stat.label}</Text>
+          </dt>
+          <dd className="font-display text-h1 leading-none font-semibold break-words">
             {isTodo(stat.value) ? '—' : stat.value}
-          </p>
-          <Text className="text-small text-ink-muted">{stat.label}</Text>
-        </RevealListItem>
+          </dd>
+        </div>
       ))}
-    </RevealList>
+    </dl>
   );
 }
 
@@ -214,11 +248,8 @@ export function DemoVideo({ demo }: { demo: NonNullable<CaseStudy['demo']> }) {
           aria-label="Placeholder: demo video"
           className="flex aspect-video flex-col items-center justify-center gap-2 rounded-tile border border-line bg-surface bg-grid text-center"
         >
-          <span
-            aria-hidden="true"
-            className="flex size-14 items-center justify-center rounded-full text-h3 text-cta-fg bg-cta"
-          >
-            ▶
+          <span className="flex size-14 items-center justify-center rounded-full text-h3 text-cta-fg bg-cta">
+            <Play className="translate-x-0.5" />
           </span>
           <span className="text-small font-medium">Demo video</span>
           <code className="text-micro text-ink-muted">public{demo.src}</code>
@@ -231,26 +262,19 @@ export function DemoVideo({ demo }: { demo: NonNullable<CaseStudy['demo']> }) {
   );
 }
 
-/** Large link to the next case study. */
+/** Large link to the next case study, set in type rather than a card. */
 export function NextProject({ project }: { project: Project }) {
   return (
-    <SelectionBox mode="hover" label="Next →" labelPosition="top-left">
-      <Link
-        to={`/work/${project.slug}`}
-        className="group/next flex flex-col gap-3 rounded-tile-lg border border-line bg-surface p-8 transition-shadow duration-300 hover:shadow-lift md:p-12"
-      >
-        <span className="text-small text-ink-muted">Next project</span>
-        <span className="flex items-end justify-between gap-6">
-          <span className="font-display text-display font-semibold">{project.title}</span>
-          <span
-            aria-hidden="true"
-            className="font-display text-h1 transition-transform duration-300 ease-out-expo group-hover/next:translate-x-2"
-          >
-            →
-          </span>
-        </span>
-        <span className="max-w-prose text-ink-muted">{project.summary}</span>
-      </Link>
-    </SelectionBox>
+    <Link
+      to={`/work/${project.slug}`}
+      className="group/next flex flex-col gap-3 border-t border-line-strong pt-10"
+    >
+      <span className="text-small text-ink-muted">Next project</span>
+      <span className="flex items-end justify-between gap-6">
+        <span className="font-display text-display font-semibold">{project.title}</span>
+        <ArrowRight className="mb-2 size-10 transition-transform duration-300 ease-out-expo group-hover/next:translate-x-2 md:size-14" />
+      </span>
+      <span className="max-w-prose text-ink-muted">{project.summary}</span>
+    </Link>
   );
 }

@@ -2,9 +2,10 @@ import type { CaseStudy } from './types';
 
 /**
  * Rideshare. Seeded from the resume and the project site
- * (rideshare.framer.website: Understand, Design, Evaluate). The site doesn't
- * say who on the team did what, so ownership stays TODO. Write those parts in
- * first person ("I") once you fill them in.
+ * (rideshare.framer.website: Home, Understand, Design, Evaluate; re-read
+ * Nov 2026). The site's Our Team page is empty and it names no alternatives
+ * for most decisions, no post-test changes and no reflection, so those stay
+ * TODO. Write them in first person ("I") once you fill them in.
  */
 export const rideshare: CaseStudy = {
   slug: 'rideshare',
@@ -39,7 +40,8 @@ export const rideshare: CaseStudy = {
     audience:
       'College students without a car: commuters who live off campus, residents who are stuck on campus for anything far, and upperclassmen who lean on Uber.',
     details: [
-      'Transportation can be a student’s second or third largest expense after tuition and housing. In the research the project cites, over a quarter of students report missing class because of transportation.',
+      'Transportation can be a student’s second or third largest expense after tuition and housing, and up to 20% of what students spend outside those two. In the research the project cites, over a quarter of students report missing class because of transportation.',
+      'Weak transportation also hurts colleges’ reputations. The research cited suggests campuses that add rideshare options could cut on-campus congestion by 20%.',
     ],
   },
 
@@ -56,6 +58,7 @@ export const rideshare: CaseStudy = {
     methods: [
       'Competitive analysis of five platforms: Uber, Lyft, inDrive, BlaBlaCar and Nomadtable.',
       'One-on-one interviews, with “5 Whys” follow-ups on pricing, safety and unreliable transit.',
+      'Synthesized the interviews into four themes (finding friends, safety, pricing, riding with strangers), then four “How might we” questions.',
     ],
     participants:
       'Five students: commuters without cars, on-campus residents and upperclassmen who get around without a car.',
@@ -74,7 +77,7 @@ export const rideshare: CaseStudy = {
       },
       {
         title: 'Meeting students online is hard',
-        body: 'No app studied pairs ride-hailing with meeting people. One interviewee used Discord for classes, clubs and roommates but hadn’t made friends through it.',
+        body: 'No app studied pairs ride-hailing with meeting people. One interviewee used Discord for classes, clubs and roommates but hadn’t made friends through it. Some students were wary of riding with strangers, but open to it if they could split costs with people who share their experiences.',
       },
     ],
   },
@@ -87,8 +90,8 @@ export const rideshare: CaseStudy = {
         'Posts on the home page with a title, time, location and description',
       ],
       choice:
-        'Ride posts live on the home page, where people can comment. Drivers set a price within a range based on distance, or take the suggested price.',
-      why: 'Putting posts up front makes rides easy to find and surfaces interesting places to go. The price range keeps drivers from overcharging, and a character limit keeps posts short.',
+        'Ride posts live on the home page, where people can comment. Riders only need a title, location, date and description. Drivers also add payment options and set a price within a range based on distance, or take the suggested price.',
+      why: 'Posts were the most user-friendly option: they make rides easy to find from the home page and surface interesting places to go. The price range keeps drivers from overcharging, and a character limit keeps posts short.',
       image: {
         src: '/images/rideshare/01.webp',
         alt: 'TODO: describe the screen',
@@ -99,10 +102,13 @@ export const rideshare: CaseStudy = {
     },
     {
       title: 'Every hangout gets its own group chat',
-      options: ['TODO: the other option(s) you weighed', 'A built-in group chat per hangout'],
+      options: [
+        'A separate chat the group sets up themselves',
+        'A group chat built into every hangout',
+      ],
       choice:
-        'Each hangout has a group chat with its title and a live member count at the top, and a menu to see members, rename, post a notice, search, mute, pin, share or leave.',
-      why: 'TODO: why a chat per hangout beat the alternatives.',
+        'Each hangout has a group chat with its title and a live member count at the top, a toolbar for photos, voice messages, stickers and attachments, and a menu to see members, rename, post a notice, search, mute, pin, share or leave.',
+      why: 'Building it in means nobody has to set up a chat before a ride. The live member count shows who’s there and how active the chat is, and going beyond text makes it feel like a conversation, not a form. Settings sit in a menu to keep the screen clean, and search and mute help in busy chats.',
       image: {
         src: '/images/rideshare/02.webp',
         alt: 'TODO: describe the screen',
@@ -125,6 +131,23 @@ export const rideshare: CaseStudy = {
         caption: 'TODO: caption (e.g. the storyboard and the live trip screen).',
       },
     },
+    {
+      title: 'Move profile setup out of sign-up',
+      options: [
+        'Ask for a profile photo during account creation, with each profile section on its own page (the first draft)',
+        'A separate profile setup step, with dropdown menus on one screen',
+      ],
+      choice:
+        'The profile photo moved from account creation to profile setup, and profile details sit in dropdown menus on one screen instead of separate pages.',
+      why: 'It made sign-up shorter and the photo easier to change later. Dropdowns keep the screen less cluttered and group the details used to match riders.',
+      image: {
+        src: '/images/rideshare/04.webp',
+        alt: 'TODO: describe the screen',
+        width: 1920,
+        height: 1080,
+        caption: 'TODO: caption (e.g. the first profile draft beside the current mock-up).',
+      },
+    },
   ],
 
   finalProduct: [
@@ -143,8 +166,9 @@ export const rideshare: CaseStudy = {
       { value: '5', label: 'students interviewed one-on-one' },
     ],
     notes: [
-      'A heuristic evaluation against Nielsen’s heuristics flagged fixes such as checkmarks on completed fields, clearly marked required fields, an easier switch between Driver and Rider, and an info icon explaining suggested prices.',
-      'Testers’ biggest concerns were safety (no identity check at sign-up, no gender-preference rides), navigation dead ends and choppy profile transitions.',
+      'A heuristic evaluation against Nielsen’s heuristics flagged fixes such as checkmarks on completed fields, red asterisks on required fields, a back arrow for switching between Driver and Rider, a simpler navbar with selected-tab indicators, and an info icon explaining suggested prices.',
+      'Testers’ biggest concerns were safety (no identity check at sign-up, no gender-preference rides), navigation dead ends (broken navbar links, pages with no way back) and choppy profile transitions. One suggested filler imagery so the home and profile pages feel lived-in.',
+      'The posting flow was also missing fields: vehicle model for drivers, and date and time options. Requiring a description slowed it down.',
       'TODO: which of these you changed, and what happened when you did.',
     ],
   },

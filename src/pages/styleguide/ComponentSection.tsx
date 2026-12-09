@@ -107,10 +107,10 @@ export function ComponentSection() {
       </GuideBlock>
 
       <GuideBlock
-        title="Bento tiles + filter chips"
-        note="A preview of the featured work grid. Hover a tile: it lifts, the cover scales to 1.03 and the selection outline appears. Filtering animates with Motion layout."
+        title="Project tiles"
+        note="A preview of the selected projects grid. Hover a tile: the cover eases in to 1.03. That is the only hover cue."
       >
-        <BentoGrid projects={featuredProjects} filterLabel="Filter projects" allLabel="All" />
+        <BentoGrid projects={featuredProjects} />
       </GuideBlock>
     </GuideSection>
   );

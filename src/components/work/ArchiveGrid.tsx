@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { RevealList, RevealListItem } from '@/components/motion/Reveal';
 import { cn } from '@/lib/cn';
 
 /** Most cards in one row on wide screens. More cards start a new row. */
@@ -26,7 +25,7 @@ export function ArchiveGrid<T>({ items, getKey, renderItem, className }: Archive
   } as CSSProperties;
 
   return (
-    <RevealList
+    <ul
       className={cn(
         'grid gap-4',
         'grid-cols-[repeat(var(--cols-sm),minmax(0,1fr))]',
@@ -37,8 +36,8 @@ export function ArchiveGrid<T>({ items, getKey, renderItem, className }: Archive
       style={style}
     >
       {items.map((item) => (
-        <RevealListItem key={getKey(item)}>{renderItem(item)}</RevealListItem>
+        <li key={getKey(item)}>{renderItem(item)}</li>
       ))}
-    </RevealList>
+    </ul>
   );
 }

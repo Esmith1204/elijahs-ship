@@ -1,67 +1,22 @@
-import { AnimatePresence, motion } from 'motion/react';
-import { useState } from 'react';
-import { FilterChips } from '@/components/ui/FilterChips';
-import type { FilterOption } from '@/components/ui/FilterChips';
 import { ProjectTile } from '@/components/work/ProjectTile';
-import { categoryLabels } from '@/content/projects';
-import type { Project, ProjectCategory } from '@/content/projects';
-import { DURATION, EASE_OUT } from '@/lib/motion';
-
-type Filter = 'all' | ProjectCategory;
+import type { Project } from '@/content/projects';
 
 type BentoGridProps = {
   projects: Project[];
-  /** Accessible name for the chip group. */
-  filterLabel: string;
-  allLabel: string;
 };
 
 /**
- * Filter chips with counts above a grid of project tiles: two equal tiles
- * per row from tablet up, one on phones. Every cover is 16:9, so 1920 x 1080
- * exports show uncropped. Tiles re-flow with Motion `layout` when filtering.
+ * The featured projects: two equal tiles per row from tablet up, one on
+ * phones. Every cover is 16:9, so 1920 x 1080 exports show uncropped.
  */
-export function BentoGrid({ projects, filterLabel, allLabel }: BentoGridProps) {
-  const [filter, setFilter] = useState<Filter>('all');
-
-  // Categories with no projects don't get a chip.
-  const options: FilterOption<Filter>[] = [
-    { value: 'all', label: allLabel, count: projects.length },
-    ...(Object.keys(categoryLabels) as ProjectCategory[])
-      .map((category) => ({
-        value: category,
-        label: categoryLabels[category],
-        count: projects.filter((project) => project.categories.includes(category)).length,
-      }))
-      .filter((option) => option.count > 0),
-  ];
-
-  const visible = projects.filter(
-    (project) => filter === 'all' || project.categories.includes(filter),
-  );
-
+export function BentoGrid({ projects }: BentoGridProps) {
   return (
-    <div className="flex flex-col gap-6">
-      <FilterChips label={filterLabel} options={options} value={filter} onChange={setFilter} />
-      <ul className="grid gap-4 md:grid-cols-2 lg:gap-5">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((project) => (
-            <motion.li
-              key={project.slug}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: DURATION.base, ease: EASE_OUT }}
-              // The hovered tile rises above its neighbours so its selection
-              // label is never covered by the tile below it.
-              className="relative z-0 focus-within:z-10 hover:z-10"
-            >
-              <ProjectTile project={project} />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </ul>
-    </div>
+    <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
+      {projects.map((project) => (
+        <li key={project.slug}>
+          <ProjectTile project={project} />
+        </li>
+      ))}
+    </ul>
   );
 }

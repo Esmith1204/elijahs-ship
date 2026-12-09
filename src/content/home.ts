@@ -33,7 +33,7 @@ export const home = {
       'I design products in Figma, then build them in React so nothing gets lost.',
       'Product designer turning group trips, intake data and campus commutes into clear interfaces.',
     ],
-    statement: 0,
+    statement: 2,
     primaryCta: 'See my projects',
     secondaryCta: 'Contact me',
   },
@@ -66,10 +66,7 @@ export const home = {
   },
 
   work: {
-    heading: 'Select Projects',
-    intro: "Projects I've designed ",
-    filterLabel: 'Filter projects',
-    allLabel: 'All',
+    heading: 'Selected projects',
   },
 
   archive: {
@@ -92,11 +89,12 @@ export const home = {
     experienceHeading: 'Experience',
   },
 
+  /** DRAFT: rewrite freely. The email itself is the main link (it opens a new message). */
   contact: {
-    headline: 'Connect with me!',
+    headline: 'Get in touch',
     blurb:
-      'Open to product design positions and side projects. The fastest way to reach me is email!',
-    copyLabel: 'Copy email',
+      'I’m open to product design roles and side projects. Email is the fastest way to reach me.',
+    copyLabel: 'Copy',
     copiedMessage: 'Email copied to clipboard',
     copyFailedMessage: 'Couldn’t copy. The address is ',
     footnote: 'Designed by a sleep deprived product designer.',
