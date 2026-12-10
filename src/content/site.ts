@@ -8,7 +8,7 @@ export const site = {
   email: 'elijahiya1204@gmail.com',
   title: 'Elijah Smith: Product Designer @ UC Irvine',
   description:
-    'Elijah Smith is a product designer at UC Irvine who designs in Figma and builds what he designs in React.',
+    'I\'m currently a product designer at UC Irvine, focused on creating intuitive user experiences. I specialize in UX/UI design, interaction design, and visual design, with a passion for creating meaningful digital products!',
   /**
    * Site look, on every page. 'blue' = sky and deep water with white text
    * and buttons. 'light' = the original off-white page.
