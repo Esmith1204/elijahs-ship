@@ -174,10 +174,13 @@ export function DecisionBlock({ decision }: { decision: Decision }) {
         <Text as="h3" className="font-display text-h3 font-semibold">
           {decision.title}
         </Text>
-        <div className="flex flex-col gap-2 text-small text-ink-muted">
-          <p>On the table:</p>
-          <Bullets items={decision.options} />
-        </div>
+        {/* Only worth listing when there was a real choice between two or more. */}
+        {decision.options.length > 1 && (
+          <div className="flex flex-col gap-2 text-small text-ink-muted">
+            <p>On the table:</p>
+            <Bullets items={decision.options} />
+          </div>
+        )}
         <Text className="text-lead">{decision.choice}</Text>
         <Text className="text-ink-muted">{decision.why}</Text>
       </div>

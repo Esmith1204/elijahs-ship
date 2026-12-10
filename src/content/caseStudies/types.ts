@@ -27,7 +27,7 @@ export type Insight = {
 
 export type Decision = {
   title: string;
-  /** The options I weighed, one per line. */
+  /** The options I weighed, one per line. Shown only when there are two or more. */
   options: string[];
   /** What I picked. */
   choice: string;
